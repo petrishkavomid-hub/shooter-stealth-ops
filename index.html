@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0b0e14" />
+  <meta name="theme-color" content="#000000" />
   <title>Shooter: Stealth Ops</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="icon.png" />
@@ -23,15 +23,19 @@
   <div id="splash">
     <img src="icon.png" alt="Logo" class="splash-logo" onerror="this.style.display='none'" />
     <div class="splash-title">Shooter: Stealth Ops</div>
-    <div class="splash-sub">TACTICAL COMBAT EDITION</div>
-    <button id="btn-enter" class="btn-primary splash-btn">ВОЙТИ В ШТАБ</button>
+    <div class="splash-sub">TACTICAL COMBAT SYSTEM</div>
+    <div class="loader-wrap">
+      <div class="loader-bar"><div class="loader-fill" id="loader-fill"></div></div>
+      <div class="loader-txt" id="loader-txt">Инициализация 3D-движка... 0%</div>
+    </div>
+    <button id="btn-enter" class="splash-btn">ВОЙТИ В ШТАБ</button>
   </div>
 
   <div id="lobby" style="display:none;">
     <div class="header">
       <div class="brand">
         <img src="icon.png" alt="Logo" class="brand-logo" onerror="this.style.display='none'" />
-        <div class="logo">Shooter: Stealth Ops <span>MOBILE & PC</span></div>
+        <div class="logo">Shooter: Stealth Ops <span>STEALTH EDITION</span></div>
       </div>
       <div class="player-card">
         <div class="label">ПОЗЫВНОЙ БОЙЦА</div>
