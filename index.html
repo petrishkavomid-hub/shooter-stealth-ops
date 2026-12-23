@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b0e14" />
+  <title>Shooter: Stealth Ops</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com",
+        "three/addons/": "https://unpkg.com"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="lobby">
+    <div class="header">
+      <div class="brand">
+        <img src="icon.png" alt="Logo" class="brand-logo" onerror="this.style.display='none'" />
+        <div class="logo">Shooter: Stealth Ops <span>MOBILE & PC</span></div>
+      </div>
+      <div class="player-card">
+        <div class="label">ПОЗЫВНОЙ БОЙЦА</div>
+        <input type="text" id="player-name" placeholder="Введи свой ник..." maxlength="16" />
+      </div>
+    </div>
+
+    <div class="main-grid">
+      <div class="panel">
+        <h2>1. Оперативник</h2>
+        <button class="option-btn active" data-skin="specops">
+          <span class="title">Спецназ (Синий)</span>
+          <span class="desc">Штурмовая броня</span>
+        </button>
+        <button class="option-btn" data-skin="merc">
+          <span class="title">Наемник (Песочный)</span>
+          <span class="desc">Пустынный камуфляж</span>
+        </button>
+        <button class="option-btn" data-skin="ghost">
+          <span class="title">Призрак (Черный)</span>
+          <span class="desc">Стелс-экипировка</span>
+        </button>
+      </div>
+
+      <div class="panel">
+        <h2>2. Комплект оружия</h2>
+        <button class="option-btn active" data-loadout="assault">
+          <span class="title">Штурмовик — M4A1 + Пистолет</span>
+          <span class="desc">30 патр. | Автомат | Универсальный</span>
+        </button>
+        <button class="option-btn" data-loadout="smg">
+          <span class="title">Разведчик — QQ9 ПП + Пистолет</span>
+          <span class="desc">35 патр. | Скорострельный | Быстрый бег</span>
+        </button>
+        <button class="option-btn" data-loadout="sniper">
+          <span class="title">Снайпер — DL Q33 + Пистолет</span>
+          <span class="desc">5 патр. | Мощный зум | Ваншот в голову</span>
+        </button>
+      </div>
+
+      <div class="panel play-actions">
+        <h2>3. Запуск матча</h2>
+        <button class="btn-primary" id="btn-bots">Бой с ботами (Полигон)</button>
+        <button class="btn-secondary" id="btn-host">Создать онлайн-матч (Хост)</button>
+        <div class="join-row">
+          <input type="text" id="join-code" placeholder="ID комнаты друга..." />
+          <button class="btn-secondary" id="btn-join">Войти</button>
+        </div>
+        <div id="net-status"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="pause-banner">
+    <h2>НАЖМИ НА ЭКРАН, ЧТОБЫ ПРОДОЛЖИТЬ</h2>
+  </div>
+
+  <div id="hud">
+    <div id="damage-flash"></div>
+    <div id="crosshair"></div>
+    <div id="hitmarker"></div>
+    <div id="reload-msg">ПЕРЕЗАРЯДКА...</div>
+    <div id="streak-banner"></div>
+
+    <div class="hud-top-left">
+      <canvas id="radar" width="120" height="120"></canvas>
+      <div class="match-meta">
+        <div id="room-info">Полигон</div>
+        <div id="score-info">K: 0 | D: 0</div>
+      </div>
+    </div>
+
+    <div class="hud-top-right" id="killfeed"></div>
+
+    <div class="hud-streaks">
+      <button class="streak-btn" id="btn-uav" disabled>[3] БПЛА (0/3)</button>
+      <button class="streak-btn" id="btn-airstrike" disabled>[5] УДАР (0/5)</button>
+    </div>
+
+    <div class="hud-bottom-left">
+      <div class="hp-text" id="hp-text">100 HP</div>
+      <div class="hp-bar-bg"><div class="hp-bar-fill" id="hp-bar"></div></div>
+    </div>
+
+    <div class="hud-bottom-right">
+      <div class="weapon-name" id="weapon-name">M4A1 CARBINE</div>
+      <div class="ammo-count" id="ammo-count">30 <span>/ 150</span></div>
+      <div class="grenade-badge" id="grenade-info">[G] Граната: 1</div>
+    </div>
+
+    <div id="mobile-controls">
+      <div id="joy-zone"><div id="joy-stick"></div></div>
+      <div id="look-zone"></div>
+      <div class="mob-btns">
+        <button id="mob-fire">ОГОНЬ</button>
+        <button id="mob-ads">ПРИЦЕЛ</button>
+        <button id="mob-reload">R</button>
+        <button id="mob-jump">ПРЫЖОК</button>
+        <button id="mob-grenade">G</button>
+        <button id="mob-switch">1/2</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
