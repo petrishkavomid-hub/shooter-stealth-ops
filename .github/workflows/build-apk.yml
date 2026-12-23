@@ -23,16 +23,9 @@ jobs:
           cp node_modules/three/build/three.module.js www/lib/
           cp -r node_modules/three/examples/jsm www/lib/jsm
           cp node_modules/peerjs/dist/peerjs.min.js www/lib/
-          python3 -c '
-          html = open("www/index.html").read()
-          html = html.replace("https://unpkg.com", "./lib/peerjs.min.js")
-          html = html.replace("https://unpkg.com", "./lib/peerjs.min.js")
-          html = html.replace("https://unpkg.com", "./lib/three.module.js")
-          html = html.replace("\"three\": \"https://unpkg.com\"", "\"three\": \"./lib/three.module.js\"")
-          html = html.replace("https://unpkg.com", "./lib/jsm/")
-          html = html.replace("\"three/addons/\": \"https://unpkg.com\"", "\"three/addons/\": \"./lib/jsm/\"")
-          open("www/index.html", "w").write(html)
-          '
+          sed -i 's|<script src="https://unpkg.com"></script>|<script src="./lib/peerjs.min.js"></script>|g' www/index.html
+          sed -i 's|"three": "https://unpkg.com"|"three": "./lib/three.module.js"|g' www/index.html
+          sed -i 's|"three/addons/": "https://unpkg.com"|"three/addons/": "./lib/jsm/"|g' www/index.html
       - name: Build Capacitor Android Project
         run: |
           npx cap init "Shooter: Stealth Ops" "com.derekstealth.shooterops" --web-dir=www
@@ -45,6 +38,7 @@ jobs:
           done
           sed -i 's/<activity/<activity android:screenOrientation="landscape"/' android/app/src/main/AndroidManifest.xml
           sed -i 's|<application|<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" /><application android:usesCleartextTraffic="true"|' android/app/src/main/AndroidManifest.xml
+          sed -i 's|</style>|<item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item><item name="android:windowFullscreen">true</item></style>|' android/app/src/main/res/values/styles.xml
           cd android && chmod +x gradlew && ./gradlew assembleDebug
       - name: Upload APK
         uses: actions/upload-artifact@v4
