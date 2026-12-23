@@ -20,7 +20,14 @@
   </script>
 </head>
 <body>
-  <div id="lobby">
+  <div id="splash">
+    <img src="icon.png" alt="Logo" class="splash-logo" onerror="this.style.display='none'" />
+    <div class="splash-title">Shooter: Stealth Ops</div>
+    <div class="splash-sub">TACTICAL COMBAT EDITION</div>
+    <button id="btn-enter" class="btn-primary splash-btn">ВОЙТИ В ШТАБ</button>
+  </div>
+
+  <div id="lobby" style="display:none;">
     <div class="header">
       <div class="brand">
         <img src="icon.png" alt="Logo" class="brand-logo" onerror="this.style.display='none'" />
@@ -35,39 +42,22 @@
     <div class="main-grid">
       <div class="panel">
         <h2>1. Оперативник</h2>
-        <button class="option-btn active" data-skin="specops">
-          <span class="title">Спецназ (Синий)</span>
-          <span class="desc">Штурмовая броня</span>
-        </button>
-        <button class="option-btn" data-skin="merc">
-          <span class="title">Наемник (Песочный)</span>
-          <span class="desc">Пустынный камуфляж</span>
-        </button>
-        <button class="option-btn" data-skin="ghost">
-          <span class="title">Призрак (Черный)</span>
-          <span class="desc">Стелс-экипировка</span>
-        </button>
+        <button class="option-btn active" data-skin="specops"><span class="title">Спецназ (Синий)</span><span class="desc">Штурмовая броня</span></button>
+        <button class="option-btn" data-skin="merc"><span class="title">Наемник (Песочный)</span><span class="desc">Пустынный камуфляж</span></button>
+        <button class="option-btn" data-skin="ghost"><span class="title">Призрак (Черный)</span><span class="desc">Стелс-экипировка</span></button>
       </div>
 
       <div class="panel">
         <h2>2. Комплект оружия</h2>
-        <button class="option-btn active" data-loadout="assault">
-          <span class="title">Штурмовик — M4A1 + Пистолет</span>
-          <span class="desc">30 патр. | Автомат | Универсальный</span>
-        </button>
-        <button class="option-btn" data-loadout="smg">
-          <span class="title">Разведчик — QQ9 ПП + Пистолет</span>
-          <span class="desc">35 патр. | Скорострельный | Быстрый бег</span>
-        </button>
-        <button class="option-btn" data-loadout="sniper">
-          <span class="title">Снайпер — DL Q33 + Пистолет</span>
-          <span class="desc">5 патр. | Мощный зум | Ваншот в голову</span>
-        </button>
+        <button class="option-btn active" data-loadout="assault"><span class="title">Штурмовик — M4A1 + Пистолет</span><span class="desc">30 патр. | Автомат | Универсальный</span></button>
+        <button class="option-btn" data-loadout="smg"><span class="title">Разведчик — QQ9 ПП + Пистолет</span><span class="desc">35 патр. | Скорострельный | Быстрый бег</span></button>
+        <button class="option-btn" data-loadout="sniper"><span class="title">Снайпер — DL Q33 + Пистолет</span><span class="desc">5 патр. | Мощный зум | Ваншот в голову</span></button>
       </div>
 
       <div class="panel play-actions">
-        <h2>3. Запуск матча</h2>
-        <button class="btn-primary" id="btn-bots">Бой с ботами (Полигон)</button>
+        <h2>3. Выбор режима</h2>
+        <button class="btn-primary" id="btn-range">Тренировка / Тир (Тест оружия)</button>
+        <button class="btn-secondary" id="btn-bots">Бой с ботами (Полигон)</button>
         <button class="btn-secondary" id="btn-host">Создать онлайн-матч (Хост)</button>
         <div class="join-row">
           <input type="text" id="join-code" placeholder="ID комнаты друга..." />
@@ -78,21 +68,20 @@
     </div>
   </div>
 
-  <div id="pause-banner">
-    <h2>НАЖМИ НА ЭКРАН, ЧТОБЫ ПРОДОЛЖИТЬ</h2>
-  </div>
+  <div id="pause-banner"><h2>НАЖМИ НА ЭКРАН, ЧТОБЫ ПРОДОЛЖИТЬ</h2></div>
 
   <div id="hud">
     <div id="damage-flash"></div>
     <div id="crosshair"></div>
     <div id="hitmarker"></div>
+    <div id="dmg-popup"></div>
     <div id="reload-msg">ПЕРЕЗАРЯДКА...</div>
     <div id="streak-banner"></div>
 
     <div class="hud-top-left">
-      <canvas id="radar" width="120" height="120"></canvas>
+      <canvas id="radar" width="110" height="110"></canvas>
       <div class="match-meta">
-        <div id="room-info">Полигон</div>
+        <div id="room-info">Режим</div>
         <div id="score-info">K: 0 | D: 0</div>
       </div>
     </div>
