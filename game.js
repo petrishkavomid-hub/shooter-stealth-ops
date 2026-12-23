@@ -137,3 +137,51 @@ function reload() {
   player.rel = true; sfx.reload(); document.getElementById('reload-msg').style.display = 'block';
   setTimeout(() => { const tk = Math.min(w.mag - s.ammo, s.res); s.ammo += tk; s.res -= tk; player.rel = false; document.getElementById('reload-msg').style.display = 'none'; updateHUD(); }, w.rel * 1000);
 }
+function createSoldier(sk, label) {
+  const s = SKINS[sk] || SKINS.merc, root = new THREE.Group();
+  const legs = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.85, 0.35), new THREE.MeshStandardMaterial({ color: 0x1e293b })); legs.position.y = 0.425;
+  const torso = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.85, 0.4), new THREE.MeshStandardMaterial({ color: s.body })); torso.position.y = 1.25; torso.userData = { part: 'body' };
+  const head = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.38, 0.38), new THREE.MeshStandardMaterial({ color: s.head })); head.position.y = 1.9; head.userData = { part: 'head' };
+  const c = document.createElement('canvas'); c.width = 256; c.height = 64; const ctx = c.getContext('2d');
+  ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillRect(0, 10, 256, 44); ctx.font = 'bold 26px Arial'; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText(label, 128, 40);
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c) })); sp.position.y = 2.45; sp.scale.set(1.8, 0.45, 1);
+  root.add(legs, torso, head, sp); scene.add(root); return { root, torso, head };
+}
+const bots = [], remote = new Map(), SPAWNS = [new THREE.Vector3(-42, 1.7, -42), new THREE.Vector3(42, 1.7, 42), new THREE.Vector3(-42, 1.7, 42), new THREE.Vector3(42, 1.7, -42)];
+const getSpawn = () => SPAWNS[Math.floor(Math.random() * SPAWNS.length)].clone();
+function spawnBots(n = 5) {
+  const names = ['Alpha_AI', 'Viper_AI', 'Reaper_AI', 'Nomad_AI', 'Shadow_AI'], skins = ['merc', 'ghost', 'specops'];
+  for (let i = 0; i < n; i++) { const md = createSoldier(skins[i % 3], names[i % 5]), sp = getSpawn(); md.root.position.set(sp.x, 0, sp.z); bots.push({ name: names[i % 5], hp: 100, md, target: getSpawn(), cd: 1 + Math.random() * 2 }); }
+}
+const net = new NetManager({
+  onHostReady: id => { document.getElementById('room-info').textContent = `ID: ${id}`; startGame('online'); },
+  onConnected: (cnt, c) => { if (!running) { document.getElementById('room-info').textContent = `Онлайн (${cnt})`; startGame('online'); } c.send({ type: 'hello', name: player.name, skin }); },
+  onData: (pid, d, c) => {
+    if (d.type === 'hello' && !remote.has(pid)) { remote.set(pid, { md: createSoldier(d.skin, d.name), name: d.name }); addFeed(`${d.name} в бою`); c.send({ type: 'hello', name: player.name, skin }); }
+    else if (d.type === 'state' && remote.has(pid)) { const r = remote.get(pid); r.md.root.position.set(d.x, d.y - 1.7, d.z); r.md.root.rotation.y = d.ry; }
+    else if (d.type === 'hit' && d.to === net.peer.id) takeDmg(d.dmg, d.from);
+    else if (d.type === 'kill') addFeed(`${d.k} ликвидировал ${d.v}`);
+  }
+});
+function setupLoadout() {
+  const pk = loadout === 'sniper' ? 'dlq' : loadout === 'smg' ? 'qq9' : 'm4';
+  player.slots = [{ key: pk, ammo: WEAPONS[pk].mag, res: WEAPONS[pk].res }, { key: 'pistol', ammo: WEAPONS.pistol.mag, res: WEAPONS.pistol.res }];
+  player.slot = 0; player.nades = 1; buildWeapon(pk); updateHUD();
+}
+function startGame(m) {
+  sfx.init(); mode = m;
+  const raw = document.getElementById('player-name').value.trim(), rnd = ['Ghost', 'Viper', 'Nomad', 'Spectre', 'Falcon'];
+  player.name = raw || `${rnd[Math.floor(Math.random() * rnd.length)]}_${Math.floor(100 + Math.random() * 899)}`;
+  document.getElementById('lobby').style.display = 'none'; document.getElementById('hud').style.display = 'block';
+  setupLoadout();
+  if (m === 'range') { document.getElementById('room-info').textContent = 'Тренировка / Тир'; camera.position.set(0, 1.7, -2); rangeTargets = buildShootingRange(scene); }
+  else { if (m === 'bots') { document.getElementById('room-info').textContent = 'Полигон (Боты)'; spawnBots(5); } respawn(); }
+  running = true; if (!isMobile) controls.lock();
+}
+document.getElementById('btn-range').onclick = () => startGame('range');
+document.getElementById('btn-bots').onclick = () => startGame('bots');
+document.getElementById('btn-host').onclick = () => net.init(true);
+document.getElementById('btn-join').onclick = () => { const c = document.getElementById('join-code').value; if (c) net.init(false, c); };
+controls.addEventListener('lock', () => document.getElementById('pause-banner').style.display = 'none');
+controls.addEventListener('unlock', () => { if (running && !isMobile) document.getElementById('pause-banner').style.display = 'flex'; });
+document.getElementById('pause-banner').onclick = () => controls.lock();
