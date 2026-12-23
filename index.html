@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#000000" />
   <title>Shooter: Stealth Ops</title>
   <link rel="manifest" href="manifest.json" />
@@ -25,7 +25,6 @@
     </div>
     <button id="btn-enter" class="splash-btn">ВОЙТИ В ШТАБ</button>
   </div>
-
   <div id="lobby" style="display:none;">
     <div class="header">
       <div class="brand">
@@ -40,14 +39,12 @@
         <button id="btn-settings" class="btn-secondary" style="padding:12px 14px;">⚙</button>
       </div>
     </div>
-
     <div id="settings-modal" class="panel" style="display:none;margin-top:10px;">
       <h2>Настройки игры</h2>
       <div class="set-row"><span>Чувствительность: <b id="val-sens">1.0</b></span><input type="range" id="opt-sens" min="0.3" max="2.5" step="0.1" value="1.0" /></div>
       <div class="set-row"><span>Угол обзора (FOV): <b id="val-fov">75</b>°</span><input type="range" id="opt-fov" min="65" max="100" step="5" value="75" /></div>
       <div class="set-row"><span>Графика (Тени и частицы):</span><select id="opt-gfx"><option value="high">Высокая</option><option value="low">Низкая (FPS)</option></select></div>
     </div>
-
     <div class="main-grid">
       <div class="panel">
         <h2>1. Оперативник</h2>
@@ -70,9 +67,7 @@
       </div>
     </div>
   </div>
-
   <div id="pause-banner"><h2>НАЖМИ НА ЭКРАН, ЧТОБЫ ПРОДОЛЖИТЬ</h2></div>
-
   <div id="hud">
     <div id="damage-flash"></div>
     <div id="crosshair"></div>
