@@ -23,9 +23,6 @@ jobs:
           cp node_modules/three/build/three.module.js www/lib/
           cp -r node_modules/three/examples/jsm www/lib/jsm
           cp node_modules/peerjs/dist/peerjs.min.js www/lib/
-          sed -i 's|<script src="https://unpkg.com"></script>|<script src="./lib/peerjs.min.js"></script>|g' www/index.html
-          sed -i 's|"three": "https://unpkg.com"|"three": "./lib/three.module.js"|g' www/index.html
-          sed -i 's|"three/addons/": "https://unpkg.com"|"three/addons/": "./lib/jsm/"|g' www/index.html
       - name: Build Capacitor Android Project
         run: |
           npx cap init "Shooter: Stealth Ops" "com.derekstealth.shooterops" --web-dir=www
@@ -38,7 +35,20 @@ jobs:
           done
           sed -i 's/<activity/<activity android:screenOrientation="landscape"/' android/app/src/main/AndroidManifest.xml
           sed -i 's|<application|<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" /><application android:usesCleartextTraffic="true"|' android/app/src/main/AndroidManifest.xml
-          sed -i 's|</style>|<item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item><item name="android:windowFullscreen">true</item></style>|' android/app/src/main/res/values/styles.xml
+          cat << 'EOF' > android/app/src/main/res/values/styles.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+            <style name="AppTheme" parent="Theme.AppCompat.NoActionBar">
+              <item name="android:windowBackground">#000000</item>
+              <item name="android:statusBarColor">#000000</item>
+              <item name="android:navigationBarColor">#000000</item>
+              <item name="android:windowFullscreen">true</item>
+              <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+            </style>
+            <style name="AppTheme.NoActionBar" parent="AppTheme" />
+            <style name="AppTheme.NoActionBarLaunch" parent="AppTheme" />
+          </resources>
+          EOF
           cd android && chmod +x gradlew && ./gradlew assembleDebug
       - name: Upload APK
         uses: actions/upload-artifact@v4
